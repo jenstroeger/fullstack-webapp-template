@@ -15,7 +15,7 @@ services:
 
   # https://hub.docker.com/r/postgrest/postgrest
   postgrest:
-    image: postgrest/postgrest:v14.7@sha256:8b53afca2e239bc90a0facdb880710232886c38dae5743a57d66056e96d5596a
+    image: postgrest/postgrest:v18.0@sha256:69ce4e101755c94fd8381ba9a1fc69793a1853fb53dc3482a0771da98205dcaa
     ports:
     - 3000:3000
     environment:
@@ -37,7 +37,7 @@ services:
 
   # https://hub.docker.com/r/swaggerapi/swagger-ui/
   swagger-ui:
-    image: swaggerapi/swagger-ui:v5.32.1@sha256:74e37eb854b2cec5a8bcfdc4b0604a0354fbbf7209b68c3357d3221286bcb1dc
+    image: swaggerapi/swagger-ui:v5.36.0@sha256:a6c9dae9b7bf7aa691ad8cf76574d0a9c3c8ce6e0d3946d6bb55acc36f24c4e5
     ports:
     - 3001:8080
     environment:

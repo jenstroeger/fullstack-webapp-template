@@ -1,5 +1,5 @@
 # https://hub.docker.com/_/python/
-FROM python:3.13-alpine3.23@sha256:bb1f2fdb1065c85468775c9d680dcd344f6442a2d1181ef7916b60a623f11d40
+FROM python:3.13-alpine3.25@sha256:2dafa4c95926379dcc636436837cce19e084c7c42cf65f141e011529febca06e
 
 # Copy over the migrations and configuration.
 RUN mkdir -p /alembic/alembic
