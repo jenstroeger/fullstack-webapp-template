@@ -4,6 +4,7 @@
 requires = ["flit_core >=3.2.0,<4.0.0"]
 build-backend = "flit_core.buildapi"
 
+
 [project]
 name = "template_jobs"
 requires-python = ">=3.15.0,<3.16.0"
@@ -44,3 +45,204 @@ classifiers = [
 #Changelog =
 #Documentation =
 #Issues =
+
+
+# https://github.com/pytest-dev/pytest-cov
+# https://github.com/nedbat/coveragepy
+[tool.coverage.report]
+fail_under = 100
+show_missing = true
+
+[tool.coverage.run]
+branch = true
+omit = [
+]
+
+
+# https://flit.pypa.io/en/latest/pyproject_toml.html#sdist-section
+# See also: https://github.com/pypa/flit/issues/565
+[tool.flit.sdist]
+include = []
+exclude = [
+    "alembic/",
+    "docker/",
+    "docs/",
+    "tests/",
+    ".flake8",
+    "alembic.ini",
+    "alembic-requirements.txt",
+    "develop-requirements.txt",
+    "Makefile",
+]
+
+
+# https://pylint.pycqa.org/en/latest/user_guide/configuration/index.html
+[tool.pylint]
+fail-under = 10.0
+suggestion-mode = true
+load-plugins = [
+    # "perflint",  # A Linter for performance anti-patterns.
+    "pylint.extensions.bad_builtin",
+    "pylint.extensions.broad_try_clause",
+    "pylint.extensions.check_elif",
+    "pylint.extensions.code_style",
+    "pylint.extensions.comparison_placement",
+    "pylint.extensions.confusing_elif",
+    "pylint.extensions.consider_refactoring_into_while_condition",
+    "pylint.extensions.consider_ternary_expression",
+    "pylint.extensions.dict_init_mutate",
+    # "pylint.extensions.docparams",
+    # "pylint.extensions.docstyle",
+    "pylint.extensions.dunder",
+    "pylint.extensions.empty_comment",
+    "pylint.extensions.for_any_all",
+    "pylint.extensions.magic_value",
+    # "pylint.extensions.mccabe",
+    "pylint.extensions.no_self_use",
+    "pylint.extensions.overlapping_exceptions",
+    "pylint.extensions.private_import",
+    "pylint.extensions.redefined_loop_name",
+    "pylint.extensions.redefined_variable_type",
+    "pylint.extensions.set_membership",
+    "pylint.extensions.typing",
+    "pylint.extensions.while_used",
+]
+disable = [
+    "duplicate-code",
+    "fixme",
+    "line-too-long",  # Replaced by Flake8 Bugbear B950 check.
+    "magic-value-comparison",
+    "too-few-public-methods",
+    "too-many-ancestors",
+    "too-many-arguments",
+    "too-many-boolean-expressions",
+    "too-many-branches",
+    "too-many-function-args",
+    "too-many-instance-attributes",
+    "too-many-lines",
+    "too-many-locals",
+    "too-many-nested-blocks",
+    "too-many-positional-arguments",
+    "too-many-public-methods",
+    "too-many-return-statements",
+    "too-many-statements",
+    "too-many-try-statements",
+]
+
+[tool.pylint.miscellaneous]
+notes = [
+    "FIXME",
+    "TODO",
+    "BUGBUG",
+]
+
+[tool.pylint.format]
+max-line-length = 120
+
+
+# https://docs.pytest.org/en/latest/reference/customize.html#configuration-file-formats
+# https://docs.pytest.org/en/latest/reference/reference.html#configuration-options
+# https://docs.pytest.org/en/latest/reference/reference.html#command-line-flags
+#
+# To integrate Hypothesis into pytest and coverage, we use its native plugin:
+# https://hypothesis.readthedocs.io/en/latest/details.html#the-hypothesis-pytest-plugin
+#
+# To discover tests in documentation, we use doctest and the doctest-plus plugin which
+# adds multiple useful options to control tests in documentation. More details at:
+# https://docs.python.org/3/library/doctest.html
+# https://github.com/scientific-python/pytest-doctestplus
+#
+# To avoid failing pytest when no tests were dicovered, we need an extra plugin:
+# https://docs.pytest.org/en/latest/reference/exit-codes.html
+# https://github.com/yashtodi94/pytest-custom_exit_code
+[tool.pytest.ini_options]
+minversion = "9.0"
+addopts = """-vv -ra --tb native --durations 0 \
+    --hypothesis-show-statistics --hypothesis-explain --hypothesis-verbosity verbose \
+    --doctest-modules --doctest-continue-on-failure --doctest-glob '*.rst' --doctest-plus \
+    --suppress-no-test-exit-code \
+    --cov template_jobs \
+"""  # Consider adding --pdb
+# https://docs.python.org/3/library/doctest.html#option-flags
+doctest_optionflags = "IGNORE_EXCEPTION_DETAIL"
+env = [
+    "PYTHONDEVMODE=1",  # https://docs.python.org/3/library/devmode.html
+    "DRAMATIQ_SQLA_URL=postgresql://dramatiq:dramatiq@postgres-db:5432/template_db",
+]
+filterwarnings = [
+    "error",
+    "always::DeprecationWarning",
+    # https://docs.pytest.org/en/latest/how-to/failures.html#warning-about-unraisable-exceptions-and-unhandled-thread-exceptions
+    "error::pytest.PytestUnraisableExceptionWarning",
+    "error::pytest.PytestUnhandledThreadExceptionWarning",
+]
+
+
+# https://docs.astral.sh/ruff/formatter/
+# https://docs.astral.sh/ruff/linter/
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.format]
+docstring-code-format = true
+docstring-code-line-length = 88
+
+# https://docs.astral.sh/ruff/configuration/
+# https://docs.astral.sh/ruff/rules/
+[tool.ruff.lint]
+exclude = ["docs/*"]
+select = [
+    "A",  # flake8-builtins
+    "B",  # flake8-bugbear
+    "BLE",  # flake8-blind-except
+    "C4",  # flake8-comprehensions
+    "D",  # pydocstyle
+    "DTZ",  # flake8-datetimez
+    "DOC",  # pydoclint
+    "E",  # pycodestyle
+    "F",  # pyflakes
+    "FBT",  # flake8-boolean-trap
+    "FURB",  # refurb
+    "I",  # isort
+    "ICN",  # flake8-import-conventions
+    "LOG",  # flake8-logging
+    "N",  # pep8-naming
+    "PIE",  # flake8-pie
+    "PT",  # flake8-pytest-style
+    "PYI",  # flake8-pyi
+    "RUF",  # ruff-specific rules
+    "S",  # flake8-bandit
+    "SIM",  # flake8-simplify
+    "SLOT",  # flake8-slots
+    "T20",  # flake8-print
+    "TRY",  # tryceratops
+    "UP",  # pyupgrade
+]
+ignore = [
+    "D105",  # D105: Missing docstring in magic method
+    "E203",  # E203: whitespace before ‘,’, ‘;’, or ‘:’ (not Black compliant)
+    "E501",  # E501: line too long (managed better by Bugbear's B950)
+    "RUF002",  # RUF002 Docstring contains ambiguous `’` (RIGHT SINGLE QUOTATION MARK). Did you mean ``` (GRAVE ACCENT)?
+]
+
+[tool.ruff.lint.flake8-pytest-style]
+fixture-parentheses = true
+
+[tool.ruff.lint.per-file-ignores]
+"src/template_jobs/broker.py" = [
+    "E402",  # E402 Module level import not at top of file
+    "F401",  # F401 `.actors` imported but unused
+]
+"tests/*" = [
+    "D103",  # Missing docstring in public function
+    "S101",  # S101 Use of `assert` detected
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+
+# https://docs.astral.sh/ty/configuration/
+# https://docs.astral.sh/ty/reference/configuration/
+# https://docs.astral.sh/ty/reference/rules/
+[tool.ty]

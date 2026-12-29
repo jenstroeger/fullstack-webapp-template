@@ -21,4 +21,4 @@ def faker_session_locale() -> list[str]:
 @pytest.fixture(autouse=True)
 def faker_seed() -> float:
     """Override the Faker fixture’s default RNG seed."""
-    return random.random()  # nosec B311
+    return random.random()  # noqa: S311

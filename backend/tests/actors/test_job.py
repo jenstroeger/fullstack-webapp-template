@@ -3,7 +3,6 @@
 # Copyright (c) 2025-2026
 # This code is licensed under MIT license, see LICENSE.md for details.
 
-# flake8: noqa: D103
 # pylint: disable=missing-function-docstring, import-outside-toplevel
 
 import dramatiq

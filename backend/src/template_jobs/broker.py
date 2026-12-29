@@ -1,6 +1,6 @@
 """Asynchronous `Dramatiq <https://github.com/Bogdanp/dramatiq>`_ workers."""
 
-# Copyright (c) 2025-2025
+# Copyright (c) 2025-2026
 # This code is licensed under MIT license, see LICENSE.md for details.
 
 import os
@@ -15,4 +15,4 @@ dramatiq.set_broker(
 )
 
 # Importing the actor module registers the Dramatiq actors with the broker.
-from . import actors  # noqa: F401,E402 # pylint: disable=unused-import,wrong-import-position
+from . import actors  # pylint: disable=unused-import,wrong-import-position

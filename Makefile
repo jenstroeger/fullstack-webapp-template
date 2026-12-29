@@ -22,19 +22,18 @@ init-backend:
 
 .PHONY: setup setup-frontend setup-backend
 setup: setup-frontend setup-backend
-	pre-commit install
+	prek install
 setup-frontend:
 	$(MAKE) --directory frontend setup
 setup-backend:
 	$(MAKE) --directory backend setup
 
 
-.PHONY: check check-frontend check-backend
-check: check-frontend check-backend
-check-frontend:
-	$(MAKE) --directory frontend check
+.PHONY: check check-backend
+check:
+	prek run --all-files
 check-backend:
-	$(MAKE) --directory backend check
+	prek run backend/ --all-files
 
 
 .PHONY: test test-frontend test-backend
