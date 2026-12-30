@@ -3,10 +3,9 @@
 # Copyright (c) 2025-2026
 # This code is licensed under MIT license, see LICENSE.md for details.
 
-# flake8: noqa: D103
 # pylint: disable=missing-function-docstring
 
-import datetime
+import datetime as dt
 
 import pytest
 import requests
@@ -112,7 +111,7 @@ def test_patch_invalid_payload(faker: Faker, bearer: str) -> None:
     assert response.json()["code"] == "42501"  # permission denied for view profile
 
     response = requests.patch(
-        _URL, data={"created_at": faker.date_time(tzinfo=datetime.UTC)}, headers={"Authorization": bearer}, timeout=0.5
+        _URL, data={"created_at": faker.date_time(tzinfo=dt.UTC)}, headers={"Authorization": bearer}, timeout=0.5
     )
     assert response.status_code == 403
     assert response.json()["code"] == "42501"  # permission denied for view profile

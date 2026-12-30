@@ -1,0 +1,60 @@
+# https://prek.j178.dev/configuration/
+# https://prek.j178.dev/reference/configuration/
+default_install_hook_types = ["pre-commit"]
+default_stages = ["pre-commit"]
+minimum_prek_version = "0.5.0"
+
+[update]
+cooldown_days = 3
+freeze = true
+
+
+# https://docs.astral.sh/ruff/
+[[repos]]
+repo = "https://github.com/astral-sh/ruff-pre-commit"
+rev = "580f4ecf88124e8226fb96231fe92f115d14b339"  # frozen: v0.17.8
+hooks = [
+  { id = "ruff-format", args = ["--config", "pyproject.toml"] },
+  { id = "ruff-check", args = ["--config", "pyproject.toml", "--fix", "--unsafe-fixes", "--exit-non-zero-on-fix"] },
+]
+
+
+# https://docs.astral.sh/ty/
+[[repos]]
+repo = "https://github.com/astral-sh/ty-pre-commit"
+rev = "f9a43c7988c5e69c3889462b567eafc3524a8f23"  # frozen: v1.5.0
+hooks = [
+  { id = "ty" },
+]
+
+
+[[repos]]
+repo = "local"
+hooks = [
+  {
+    id = "pylint",
+    name = "pylint",
+    language = "python",
+    entry = "pylint",
+    files = "^src/template_jobs/|^tests/",
+    types = ["python"],
+    args = ["--rcfile", "pyproject.toml"],
+  }
+]
+
+
+[[repos]]
+repo = "local"
+hooks = [
+  {
+    id = "pytest",
+    name = "pytest",
+    language = "python",
+    entry = "pytest",
+    files = "^src/template_jobs/|^tests/|^docs/",
+    args = ["-c", "pyproject.toml", "--cov-config", "pyproject.toml"],
+    verbose = true,
+    always_run = true,
+    stages = ["pre-push"],
+  }
+]
